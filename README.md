@@ -62,3 +62,8 @@ flutter test         # 동작 테스트
 
 [`household_ledger/`](household_ledger/) 폴더에는 같은 저장소의 두 번째 예제가 있습니다.
 `setState` 다음 단계로, 여러 화면이 같은 데이터를 함께 쓸 때 `ChangeNotifier`로 상태를 관리하는 가계부 앱입니다.
+
+## 세 번째 예제: 영화관 좌석 시야 미리보기
+
+[`cinema_seat_view/`](cinema_seat_view/) 폴더에는 영화관 좌석을 누르면 **그 자리에서 스크린이 어떻게 보이는지** 그려 주는 예매 앱이 있습니다.
+상영관을 3D 모델로 만들고 좌석 위치에 가상 카메라를 놓아 `CustomPainter`로 그립니다. 화면 크기, 고개 각도, 보는 방향, 앞사람 가림을 점수로도 알려 줍니다.
