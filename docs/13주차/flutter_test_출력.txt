@@ -1,0 +1,5 @@
+00:00 +0: loading /home/user/App-Programming/taste_map/test/home_screen_test.dart
+00:00 +0: /home/user/App-Programming/taste_map/test/home_screen_test.dart: 공부·작업 칩을 누르면 인사 문구와 1위 카드가 바뀐다
+00:00 +1: /home/user/App-Programming/taste_map/test/home_screen_test.dart: 공부·작업 칩을 누르면 인사 문구와 1위 카드가 바뀐다
+00:00 +2: /home/user/App-Programming/taste_map/test/home_screen_test.dart: 공부·작업 칩을 누르면 인사 문구와 1위 카드가 바뀐다
+00:00 +3: All tests passed!
