@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'data/sample_data.dart';
 import 'screens/home_screen.dart';
 import 'state/recommend_store.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const TasteMapApp());
@@ -19,7 +20,7 @@ class TasteMapApp extends StatelessWidget {
       child: MaterialApp(
         title: '취향지도',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorSchemeSeed: const Color(0xFFFF5A36), useMaterial3: true),
+        theme: buildAppTheme(),
         home: const HomeScreen(),
       ),
     );

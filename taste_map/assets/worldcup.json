@@ -1,0 +1,322 @@
+[
+ {
+  "id": "book_cafe",
+  "title": "조용한 북카페",
+  "subtitle": "콘센트 많음 · 오래 앉기 좋음",
+  "emoji": "☕📚",
+  "attributes": {
+   "spicy": 0.0,
+   "sweet": 0.4,
+   "salty": 0.1,
+   "novel": 0.2,
+   "light": 0.5,
+   "quiet": 0.95,
+   "aesthetic": 0.5,
+   "solo": 0.8,
+   "work": 0.9,
+   "price": 0.3,
+   "portion": 0.4,
+   "noWait": 0.8
+  }
+ },
+ {
+  "id": "rooftop",
+  "title": "감성 루프탑 카페",
+  "subtitle": "노을 뷰 · 음악 있음",
+  "emoji": "🌇🍹",
+  "attributes": {
+   "spicy": 0.0,
+   "sweet": 0.7,
+   "salty": 0.2,
+   "novel": 0.5,
+   "light": 0.4,
+   "quiet": 0.3,
+   "aesthetic": 0.95,
+   "solo": 0.3,
+   "work": 0.2,
+   "price": 0.6,
+   "portion": 0.4,
+   "noWait": 0.5
+  }
+ },
+ {
+  "id": "mala",
+  "title": "얼큰한 마라탕",
+  "subtitle": "얼얼한 매운맛 · 내 맘대로 재료",
+  "emoji": "🌶️🍜",
+  "attributes": {
+   "spicy": 1.0,
+   "sweet": 0.2,
+   "salty": 0.8,
+   "novel": 0.7,
+   "light": 0.1,
+   "quiet": 0.3,
+   "aesthetic": 0.3,
+   "solo": 0.7,
+   "work": 0.1,
+   "price": 0.5,
+   "portion": 0.8,
+   "noWait": 0.5
+  }
+ },
+ {
+  "id": "salad",
+  "title": "담백한 샐러드 볼",
+  "subtitle": "가볍고 건강한 한 끼",
+  "emoji": "🥗",
+  "attributes": {
+   "spicy": 0.1,
+   "sweet": 0.3,
+   "salty": 0.2,
+   "novel": 0.5,
+   "light": 1.0,
+   "quiet": 0.6,
+   "aesthetic": 0.6,
+   "solo": 0.9,
+   "work": 0.4,
+   "price": 0.5,
+   "portion": 0.4,
+   "noWait": 0.8
+  }
+ },
+ {
+  "id": "gukbap",
+  "title": "든든한 국밥",
+  "subtitle": "혼자서도 편한 뜨끈한 한 그릇",
+  "emoji": "🍲",
+  "attributes": {
+   "spicy": 0.4,
+   "sweet": 0.1,
+   "salty": 0.7,
+   "novel": 0.1,
+   "light": 0.3,
+   "quiet": 0.4,
+   "aesthetic": 0.1,
+   "solo": 0.95,
+   "work": 0.1,
+   "price": 0.3,
+   "portion": 0.9,
+   "noWait": 0.8
+  }
+ },
+ {
+  "id": "omakase",
+  "title": "고급 오마카세",
+  "subtitle": "셰프 코스 · 조용한 분위기",
+  "emoji": "🍣",
+  "attributes": {
+   "spicy": 0.1,
+   "sweet": 0.3,
+   "salty": 0.4,
+   "novel": 0.6,
+   "light": 0.7,
+   "quiet": 0.8,
+   "aesthetic": 0.8,
+   "solo": 0.4,
+   "work": 0.1,
+   "price": 0.95,
+   "portion": 0.4,
+   "noWait": 0.5
+  }
+ },
+ {
+  "id": "dessert_line",
+  "title": "줄 서는 디저트 맛집",
+  "subtitle": "한정 케이크 · 웨이팅 30분",
+  "emoji": "🍰",
+  "attributes": {
+   "spicy": 0.0,
+   "sweet": 1.0,
+   "salty": 0.1,
+   "novel": 0.5,
+   "light": 0.2,
+   "quiet": 0.4,
+   "aesthetic": 0.8,
+   "solo": 0.4,
+   "work": 0.2,
+   "price": 0.6,
+   "portion": 0.3,
+   "noWait": 0.1
+  }
+ },
+ {
+  "id": "gimbap",
+  "title": "바로 먹는 김밥집",
+  "subtitle": "주문 즉시 · 웨이팅 없음",
+  "emoji": "🍙",
+  "attributes": {
+   "spicy": 0.2,
+   "sweet": 0.2,
+   "salty": 0.5,
+   "novel": 0.1,
+   "light": 0.5,
+   "quiet": 0.4,
+   "aesthetic": 0.1,
+   "solo": 0.9,
+   "work": 0.2,
+   "price": 0.1,
+   "portion": 0.6,
+   "noWait": 1.0
+  }
+ },
+ {
+  "id": "curry",
+  "title": "이국적인 인도 커리",
+  "subtitle": "향신료 가득 · 처음 보는 메뉴",
+  "emoji": "🍛",
+  "attributes": {
+   "spicy": 0.7,
+   "sweet": 0.3,
+   "salty": 0.5,
+   "novel": 1.0,
+   "light": 0.2,
+   "quiet": 0.5,
+   "aesthetic": 0.6,
+   "solo": 0.5,
+   "work": 0.1,
+   "price": 0.6,
+   "portion": 0.8,
+   "noWait": 0.6
+  }
+ },
+ {
+  "id": "baekban",
+  "title": "익숙한 동네 백반",
+  "subtitle": "매일 먹어도 편한 집밥",
+  "emoji": "🍚",
+  "attributes": {
+   "spicy": 0.3,
+   "sweet": 0.2,
+   "salty": 0.5,
+   "novel": 0.1,
+   "light": 0.6,
+   "quiet": 0.5,
+   "aesthetic": 0.2,
+   "solo": 0.7,
+   "work": 0.1,
+   "price": 0.2,
+   "portion": 0.7,
+   "noWait": 0.7
+  }
+ },
+ {
+  "id": "pocha",
+  "title": "왁자지껄 포차",
+  "subtitle": "친구들과 떠들기 좋은 곳",
+  "emoji": "🍻",
+  "attributes": {
+   "spicy": 0.6,
+   "sweet": 0.3,
+   "salty": 0.8,
+   "novel": 0.3,
+   "light": 0.1,
+   "quiet": 0.05,
+   "aesthetic": 0.3,
+   "solo": 0.1,
+   "work": 0.1,
+   "price": 0.4,
+   "portion": 0.8,
+   "noWait": 0.5
+  }
+ },
+ {
+  "id": "solo_ramen",
+  "title": "1인석 라멘집",
+  "subtitle": "칸막이 1인석 · 진한 국물",
+  "emoji": "🍜",
+  "attributes": {
+   "spicy": 0.3,
+   "sweet": 0.2,
+   "salty": 0.8,
+   "novel": 0.5,
+   "light": 0.1,
+   "quiet": 0.5,
+   "aesthetic": 0.5,
+   "solo": 1.0,
+   "work": 0.1,
+   "price": 0.5,
+   "portion": 0.6,
+   "noWait": 0.3
+  }
+ },
+ {
+  "id": "bbq_refill",
+  "title": "무한리필 고깃집",
+  "subtitle": "양 걱정 없는 모임 장소",
+  "emoji": "🥩",
+  "attributes": {
+   "spicy": 0.3,
+   "sweet": 0.3,
+   "salty": 0.7,
+   "novel": 0.2,
+   "light": 0.1,
+   "quiet": 0.2,
+   "aesthetic": 0.2,
+   "solo": 0.1,
+   "work": 0.1,
+   "price": 0.5,
+   "portion": 1.0,
+   "noWait": 0.4
+  }
+ },
+ {
+  "id": "brunch",
+  "title": "소담한 브런치 카페",
+  "subtitle": "적당한 양 · 예쁜 플레이팅",
+  "emoji": "🥞",
+  "attributes": {
+   "spicy": 0.1,
+   "sweet": 0.7,
+   "salty": 0.3,
+   "novel": 0.4,
+   "light": 0.5,
+   "quiet": 0.5,
+   "aesthetic": 0.7,
+   "solo": 0.6,
+   "work": 0.4,
+   "price": 0.4,
+   "portion": 0.3,
+   "noWait": 0.6
+  }
+ },
+ {
+  "id": "bunsik",
+  "title": "가성비 분식집",
+  "subtitle": "5천 원으로 배부르게",
+  "emoji": "🍢",
+  "attributes": {
+   "spicy": 0.6,
+   "sweet": 0.5,
+   "salty": 0.7,
+   "novel": 0.1,
+   "light": 0.1,
+   "quiet": 0.2,
+   "aesthetic": 0.2,
+   "solo": 0.8,
+   "work": 0.1,
+   "price": 0.05,
+   "portion": 0.7,
+   "noWait": 0.7
+  }
+ },
+ {
+  "id": "wine_bar",
+  "title": "분위기 좋은 와인 바",
+  "subtitle": "은은한 조명 · 데이트 코스",
+  "emoji": "🍷",
+  "attributes": {
+   "spicy": 0.1,
+   "sweet": 0.4,
+   "salty": 0.4,
+   "novel": 0.6,
+   "light": 0.4,
+   "quiet": 0.6,
+   "aesthetic": 0.9,
+   "solo": 0.2,
+   "work": 0.1,
+   "price": 0.8,
+   "portion": 0.3,
+   "noWait": 0.5
+  }
+ }
+]

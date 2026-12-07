@@ -4,12 +4,8 @@ import 'package:provider/provider.dart';
 import '../models/situation.dart';
 import '../services/recommender.dart';
 import '../state/recommend_store.dart';
+import '../theme/app_theme.dart';
 
-const _brand = Color(0xFFFF5A36);
-const _ink = Color(0xFF1D1D1F);
-const _sub = Color(0xFF6E6E73);
-const _good = Color(0xFF16A05A);
-const _goodSoft = Color(0xFFE6F6EC);
 
 /// 홈: 상황 칩 + 맞춤 추천 목록.
 class HomeScreen extends StatelessWidget {
@@ -27,12 +23,12 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
           children: [
             const Text('📍 취향지도',
-                style: TextStyle(color: _brand, fontWeight: FontWeight.w900, fontSize: 18)),
+                style: TextStyle(color: AppColors.brand, fontWeight: FontWeight.w900, fontSize: 18)),
             const SizedBox(height: 8),
             Text(
               '${store.userName}님, 지금 ${store.situation.phrase} 곳이에요',
               key: const Key('greeting'),
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: _ink),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.ink),
             ),
             const SizedBox(height: 12),
             Wrap(
@@ -45,9 +41,9 @@ class HomeScreen extends StatelessWidget {
                     label: Text(s.label),
                     selected: store.situation == s,
                     onSelected: (_) => store.selectSituation(s),
-                    selectedColor: _ink,
+                    selectedColor: AppColors.ink,
                     labelStyle: TextStyle(
-                      color: store.situation == s ? Colors.white : _sub,
+                      color: store.situation == s ? Colors.white : AppColors.sub,
                       fontWeight: FontWeight.w700,
                     ),
                     showCheckmark: false,
@@ -78,20 +74,20 @@ class _PlaceCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: top ? _brand : const Color(0xFFECECEF), width: top ? 2 : 1),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        border: Border.all(color: top ? AppColors.brand : AppColors.line, width: top ? 2 : 1),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: top ? _brand : const Color(0xFFF2F2F4),
-              borderRadius: BorderRadius.circular(999),
+              color: top ? AppColors.brand : AppColors.chipOff,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
             child: Text('$rank위',
                 style: TextStyle(
-                    color: top ? Colors.white : _sub, fontWeight: FontWeight.w900, fontSize: 13)),
+                    color: top ? Colors.white : AppColors.sub, fontWeight: FontWeight.w900, fontSize: 13)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -99,18 +95,18 @@ class _PlaceCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(item.place.name,
-                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: _ink)),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: AppColors.ink)),
                 Text('도보 ${item.place.walkMinutes}분 · ${item.place.category}',
-                    style: const TextStyle(fontSize: 12, color: _sub)),
+                    style: const TextStyle(fontSize: 12, color: AppColors.sub)),
               ],
             ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
             decoration:
-                BoxDecoration(color: _goodSoft, borderRadius: BorderRadius.circular(999)),
+                BoxDecoration(color: AppColors.goodSoft, borderRadius: BorderRadius.circular(AppRadius.pill)),
             child: Text('일치도 ${item.matchPercent}%',
-                style: const TextStyle(color: _good, fontWeight: FontWeight.w900, fontSize: 13)),
+                style: const TextStyle(color: AppColors.good, fontWeight: FontWeight.w900, fontSize: 13)),
           ),
         ],
       ),
