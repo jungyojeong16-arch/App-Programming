@@ -60,10 +60,12 @@ double matchScore(
   Place place, {
   Situation situation = Situation.basic,
   List<String> favoriteCategories = const [],
+  Map<String, double> importance = const {},
 }) {
   double dot = 0, tasteNorm = 0, placeNorm = 0;
   for (final key in kAttributeKeys) {
-    final w = situation.weights[key] ?? 1.0;
+    // 상황 가중치 × 사용자가 피드백 이유로 알려 준 특성 중요도
+    final w = (situation.weights[key] ?? 1.0) * (importance[key] ?? 1.0);
     final u = taste[key] ?? 0.5;
     final p = place.attributes[key] ?? 0.5;
     dot += w * u * p;
@@ -82,12 +84,18 @@ List<Recommendation> rankPlaces(
   List<Place> places, {
   Situation situation = Situation.basic,
   List<String> favoriteCategories = const [],
+  Map<String, double> importance = const {},
+  Map<String, double> placeAdjustments = const {},
 }) {
   final list = [
     for (final p in places)
       Recommendation(
         p,
-        matchScore(taste, p, situation: situation, favoriteCategories: favoriteCategories),
+        matchScore(taste, p,
+                situation: situation,
+                favoriteCategories: favoriteCategories,
+                importance: importance) +
+            (placeAdjustments[p.id] ?? 0),
       ),
   ];
   list.sort((a, b) => b.score.compareTo(a.score));
@@ -104,11 +112,16 @@ List<Recommendation> buildRecommendations(
   Situation situation = Situation.basic,
   List<String> favoriteCategories = const [],
   Set<String> reactedCategories = const {},
+  Map<String, double> importance = const {},
+  Map<String, double> placeAdjustments = const {},
   int count = kRecommendationCount,
   int discoverySlots = kDiscoverySlots,
 }) {
   final ranked = rankPlaces(taste, places,
-      situation: situation, favoriteCategories: favoriteCategories);
+      situation: situation,
+      favoriteCategories: favoriteCategories,
+      importance: importance,
+      placeAdjustments: placeAdjustments);
   if (ranked.length <= count) {
     // 가게가 목록 길이보다 적으면 바꿀 자리가 없다.
     return ranked;
@@ -148,6 +161,25 @@ List<String> reasonTags(
   Place place, {
   Situation situation = Situation.basic,
 }) {
+  final tags = [
+    for (final key in reasonAttributeKeys(taste, place, situation: situation))
+      kReasonTagLabels[key]!,
+  ];
+
+  final userPrice = taste['price'] ?? 0.5;
+  final placePrice = place.attributes['price'] ?? 0.5;
+  if (userPrice <= 0.3 && placePrice <= 0.3 && tags.length < kMaxReasonTags) {
+    tags.add(kValueTag);
+  }
+  return tags;
+}
+
+/// 이유가 되는 특성 키 (기여도 w·u·p 큰 순서, 최대 3개). 상세 화면의 이유 막대에 쓴다.
+List<String> reasonAttributeKeys(
+  Map<String, double> taste,
+  Place place, {
+  Situation situation = Situation.basic,
+}) {
   final candidates = <MapEntry<String, double>>[];
   for (final key in kReasonTagLabels.keys) {
     final u = taste[key] ?? 0.5;
@@ -158,12 +190,5 @@ List<String> reasonTags(
     }
   }
   candidates.sort((a, b) => b.value.compareTo(a.value));
-  final tags = [for (final c in candidates.take(kMaxReasonTags)) kReasonTagLabels[c.key]!];
-
-  final userPrice = taste['price'] ?? 0.5;
-  final placePrice = place.attributes['price'] ?? 0.5;
-  if (userPrice <= 0.3 && placePrice <= 0.3 && tags.length < kMaxReasonTags) {
-    tags.add(kValueTag);
-  }
-  return tags;
+  return [for (final c in candidates.take(kMaxReasonTags)) c.key];
 }

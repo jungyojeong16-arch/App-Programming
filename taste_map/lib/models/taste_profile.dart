@@ -7,6 +7,7 @@ class TasteProfile {
     this.feedbackCount = 0,
     this.onboardingSkipped = false,
     this.favoriteCategories = const [],
+    this.importance = const {},
   });
 
   /// 온보딩 전 기본값: 12개 특성 모두 0.5.
@@ -19,6 +20,10 @@ class TasteProfile {
         favoriteCategories: [
           for (final c in (json['favoriteCategories'] as List<dynamic>? ?? const [])) c as String,
         ],
+        importance: {
+          for (final e in (json['importance'] as Map<String, dynamic>? ?? const {}).entries)
+            e.key: (e.value as num).toDouble(),
+        },
       );
 
   /// 12개 특성 취향 (0~1).
@@ -33,17 +38,22 @@ class TasteProfile {
   /// 선호 카테고리. 아는 가게 3곳의 카테고리에서 정한다.
   final List<String> favoriteCategories;
 
+  /// 피드백 이유로 배운 특성 중요도 (없으면 1.0).
+  final Map<String, double> importance;
+
   TasteProfile copyWith({
     Map<String, double>? taste,
     int? feedbackCount,
     bool? onboardingSkipped,
     List<String>? favoriteCategories,
+    Map<String, double>? importance,
   }) =>
       TasteProfile(
         taste: taste ?? this.taste,
         feedbackCount: feedbackCount ?? this.feedbackCount,
         onboardingSkipped: onboardingSkipped ?? this.onboardingSkipped,
         favoriteCategories: favoriteCategories ?? this.favoriteCategories,
+        importance: importance ?? this.importance,
       );
 
   Map<String, dynamic> toJson() => {
@@ -51,6 +61,7 @@ class TasteProfile {
         'feedbackCount': feedbackCount,
         'onboardingSkipped': onboardingSkipped,
         'favoriteCategories': favoriteCategories,
+        'importance': importance,
       };
 }
 

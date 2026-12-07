@@ -58,6 +58,40 @@ Map<String, double> applyFeedback(
   };
 }
 
+/// 피드백 이유 한 번에 올라가는 특성 중요도와 그 최댓값.
+const double kReasonImportanceStep = 0.5;
+const double kMaxImportance = 3.0;
+
+/// 😕 이유로 고른 특성의 중요도를 올린다 (기본 1.0, 한 번에 +0.5, 최대 3.0).
+///
+/// 일치도는 코사인 유사도라서 취향 "값"만 바꾸면 효과가 묻힌다(0.9 → 1.0으로 올려도 순위가 거의 그대로).
+/// 그래서 "이 특성을 중요하게 본다"는 신호를 가중치로 따로 반영한다.
+Map<String, double> updateImportance(
+  Map<String, double> importance,
+  Reaction reaction,
+  List<FeedbackReason> reasons,
+) {
+  if (reaction != Reaction.meh || reasons.isEmpty) return Map.of(importance);
+  final result = Map.of(importance);
+  for (final key in {for (final r in reasons) ...r.attributes}) {
+    final next = (result[key] ?? 1.0) + kReasonImportanceStep;
+    result[key] = next > kMaxImportance ? kMaxImportance : next;
+  }
+  return result;
+}
+
+/// 가게에 직접 남긴 반응에 따른 점수 조정: 😕 −0.10, 😍 +0.03, 🙂 0.
+/// 같은 가게에 여러 번 반응하면 마지막 반응만 쓴다.
+const Map<Reaction, double> kReactionAdjustment = {
+  Reaction.love: 0.03,
+  Reaction.okay: 0.0,
+  Reaction.meh: -0.10,
+};
+
+Map<String, double> placeAdjustmentsFrom(List<FeedbackEntry> log) => {
+      for (final f in log) f.placeId: kReactionAdjustment[f.reaction]!,
+    };
+
 /// 취향 정확도(%) = min(95, 시작값 + 3 × 피드백 수). 시작값은 60, 온보딩을 건너뛰었다면 40.
 int accuracyPercent(int feedbackCount, {bool onboardingSkipped = false}) {
   final base = onboardingSkipped ? 40 : 60;
