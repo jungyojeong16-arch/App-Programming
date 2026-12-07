@@ -1,0 +1,682 @@
+[
+ {
+  "id": "cafe_a",
+  "name": "카페 A",
+  "category": "카페",
+  "emoji": "☕📚",
+  "distanceKm": 0.8,
+  "walkMinutes": 10,
+  "priceExample": "아메리카노 3,000원",
+  "hours": "09:00-22:00",
+  "menus": [
+   {
+    "name": "아메리카노",
+    "price": 3000
+   },
+   {
+    "name": "치즈케이크",
+    "price": 5500
+   }
+  ],
+  "attributes": {
+   "spicy": 0.0,
+   "sweet": 0.6,
+   "salty": 0.2,
+   "novel": 0.2,
+   "light": 0.5,
+   "quiet": 0.8,
+   "aesthetic": 0.4,
+   "solo": 0.9,
+   "work": 0.9,
+   "price": 0.3,
+   "portion": 0.5,
+   "noWait": 1.0
+  }
+ },
+ {
+  "id": "cafe_b",
+  "name": "카페 B",
+  "category": "디저트",
+  "emoji": "🍰🌸",
+  "distanceKm": 0.3,
+  "walkMinutes": 4,
+  "priceExample": "케이크 6,500원",
+  "hours": "11:00-21:00",
+  "menus": [
+   {
+    "name": "딸기 케이크",
+    "price": 6500
+   },
+   {
+    "name": "카페 라떼",
+    "price": 5000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.0,
+   "sweet": 0.9,
+   "salty": 0.3,
+   "novel": 0.4,
+   "light": 0.4,
+   "quiet": 0.2,
+   "aesthetic": 0.9,
+   "solo": 0.4,
+   "work": 0.3,
+   "price": 0.7,
+   "portion": 0.4,
+   "noWait": 0.6
+  }
+ },
+ {
+  "id": "brunch_c",
+  "name": "브런치 카페 C",
+  "category": "카페",
+  "emoji": "🥞☕",
+  "distanceKm": 0.1,
+  "walkMinutes": 1,
+  "priceExample": "브런치 세트 9,500원",
+  "hours": "08:00-20:00",
+  "menus": [
+   {
+    "name": "브런치 세트",
+    "price": 9500
+   },
+   {
+    "name": "아메리카노",
+    "price": 3500
+   }
+  ],
+  "attributes": {
+   "spicy": 0.1,
+   "sweet": 0.8,
+   "salty": 0.3,
+   "novel": 0.4,
+   "light": 0.6,
+   "quiet": 0.4,
+   "aesthetic": 0.4,
+   "solo": 0.7,
+   "work": 0.4,
+   "price": 0.3,
+   "portion": 0.6,
+   "noWait": 0.8
+  }
+ },
+ {
+  "id": "bookcafe_d",
+  "name": "북카페 D",
+  "category": "카페",
+  "emoji": "📖☕",
+  "distanceKm": 0.5,
+  "walkMinutes": 6,
+  "priceExample": "아메리카노 3,500원",
+  "hours": "10:00-23:00",
+  "menus": [
+   {
+    "name": "아메리카노",
+    "price": 3500
+   },
+   {
+    "name": "스콘",
+    "price": 3000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.0,
+   "sweet": 0.4,
+   "salty": 0.1,
+   "novel": 0.2,
+   "light": 0.5,
+   "quiet": 0.95,
+   "aesthetic": 0.5,
+   "solo": 0.9,
+   "work": 0.8,
+   "price": 0.3,
+   "portion": 0.4,
+   "noWait": 0.9
+  }
+ },
+ {
+  "id": "rooftop_e",
+  "name": "루프탑 카페 E",
+  "category": "카페",
+  "emoji": "🌇🍹",
+  "distanceKm": 1.2,
+  "walkMinutes": 15,
+  "priceExample": "에이드 6,000원",
+  "hours": "12:00-24:00",
+  "menus": [
+   {
+    "name": "자몽 에이드",
+    "price": 6000
+   },
+   {
+    "name": "티라미수",
+    "price": 7000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.0,
+   "sweet": 0.7,
+   "salty": 0.2,
+   "novel": 0.5,
+   "light": 0.4,
+   "quiet": 0.3,
+   "aesthetic": 0.95,
+   "solo": 0.3,
+   "work": 0.2,
+   "price": 0.6,
+   "portion": 0.4,
+   "noWait": 0.5
+  }
+ },
+ {
+  "id": "macaron_f",
+  "name": "마카롱 공방 F",
+  "category": "디저트",
+  "emoji": "🍬🎀",
+  "distanceKm": 0.6,
+  "walkMinutes": 8,
+  "priceExample": "마카롱 2,500원",
+  "hours": "11:00-20:00",
+  "menus": [
+   {
+    "name": "마카롱",
+    "price": 2500
+   },
+   {
+    "name": "밀크티",
+    "price": 5500
+   }
+  ],
+  "attributes": {
+   "spicy": 0.0,
+   "sweet": 1.0,
+   "salty": 0.1,
+   "novel": 0.6,
+   "light": 0.2,
+   "quiet": 0.6,
+   "aesthetic": 0.8,
+   "solo": 0.6,
+   "work": 0.3,
+   "price": 0.4,
+   "portion": 0.3,
+   "noWait": 0.7
+  }
+ },
+ {
+  "id": "gukbap_g",
+  "name": "국밥집 G",
+  "category": "한식",
+  "emoji": "🍲",
+  "distanceKm": 0.4,
+  "walkMinutes": 5,
+  "priceExample": "순대국밥 9,000원",
+  "hours": "07:00-22:00",
+  "menus": [
+   {
+    "name": "순대국밥",
+    "price": 9000
+   },
+   {
+    "name": "수육 정식",
+    "price": 13000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.4,
+   "sweet": 0.1,
+   "salty": 0.7,
+   "novel": 0.1,
+   "light": 0.3,
+   "quiet": 0.4,
+   "aesthetic": 0.1,
+   "solo": 0.95,
+   "work": 0.1,
+   "price": 0.3,
+   "portion": 0.9,
+   "noWait": 0.8
+  }
+ },
+ {
+  "id": "bibimbap_h",
+  "name": "비빔밥집 H",
+  "category": "한식",
+  "emoji": "🍚🥗",
+  "distanceKm": 0.7,
+  "walkMinutes": 9,
+  "priceExample": "비빔밥 8,500원",
+  "hours": "11:00-21:00",
+  "menus": [
+   {
+    "name": "돌솥 비빔밥",
+    "price": 8500
+   },
+   {
+    "name": "된장찌개",
+    "price": 8000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.5,
+   "sweet": 0.2,
+   "salty": 0.5,
+   "novel": 0.2,
+   "light": 0.7,
+   "quiet": 0.5,
+   "aesthetic": 0.4,
+   "solo": 0.8,
+   "work": 0.2,
+   "price": 0.3,
+   "portion": 0.6,
+   "noWait": 0.7
+  }
+ },
+ {
+  "id": "jjigae_i",
+  "name": "김치찌개집 I",
+  "category": "한식",
+  "emoji": "🥘",
+  "distanceKm": 0.2,
+  "walkMinutes": 2,
+  "priceExample": "김치찌개 9,000원",
+  "hours": "10:30-21:30",
+  "menus": [
+   {
+    "name": "김치찌개",
+    "price": 9000
+   },
+   {
+    "name": "계란말이",
+    "price": 6000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.8,
+   "sweet": 0.1,
+   "salty": 0.8,
+   "novel": 0.1,
+   "light": 0.2,
+   "quiet": 0.3,
+   "aesthetic": 0.2,
+   "solo": 0.7,
+   "work": 0.1,
+   "price": 0.3,
+   "portion": 0.8,
+   "noWait": 0.4
+  }
+ },
+ {
+  "id": "hansik_j",
+  "name": "한정식 J",
+  "category": "한식",
+  "emoji": "🍱",
+  "distanceKm": 1.5,
+  "walkMinutes": 19,
+  "priceExample": "정식 22,000원",
+  "hours": "11:30-21:00",
+  "menus": [
+   {
+    "name": "한정식 코스",
+    "price": 22000
+   },
+   {
+    "name": "보리굴비 정식",
+    "price": 28000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.3,
+   "sweet": 0.3,
+   "salty": 0.5,
+   "novel": 0.3,
+   "light": 0.6,
+   "quiet": 0.8,
+   "aesthetic": 0.7,
+   "solo": 0.1,
+   "work": 0.1,
+   "price": 0.9,
+   "portion": 0.8,
+   "noWait": 0.6
+  }
+ },
+ {
+  "id": "mala_k",
+  "name": "마라탕집 K",
+  "category": "중식",
+  "emoji": "🌶️🍜",
+  "distanceKm": 0.6,
+  "walkMinutes": 8,
+  "priceExample": "마라탕 11,000원",
+  "hours": "11:00-22:00",
+  "menus": [
+   {
+    "name": "마라탕",
+    "price": 11000
+   },
+   {
+    "name": "꿔바로우",
+    "price": 16000
+   }
+  ],
+  "attributes": {
+   "spicy": 1.0,
+   "sweet": 0.2,
+   "salty": 0.8,
+   "novel": 0.7,
+   "light": 0.1,
+   "quiet": 0.3,
+   "aesthetic": 0.3,
+   "solo": 0.8,
+   "work": 0.1,
+   "price": 0.5,
+   "portion": 0.8,
+   "noWait": 0.5
+  }
+ },
+ {
+  "id": "jajang_l",
+  "name": "중화반점 L",
+  "category": "중식",
+  "emoji": "🥢",
+  "distanceKm": 0.9,
+  "walkMinutes": 11,
+  "priceExample": "짜장면 7,000원",
+  "hours": "10:30-21:00",
+  "menus": [
+   {
+    "name": "짜장면",
+    "price": 7000
+   },
+   {
+    "name": "탕수육",
+    "price": 18000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.4,
+   "sweet": 0.4,
+   "salty": 0.7,
+   "novel": 0.2,
+   "light": 0.1,
+   "quiet": 0.3,
+   "aesthetic": 0.2,
+   "solo": 0.6,
+   "work": 0.1,
+   "price": 0.2,
+   "portion": 0.9,
+   "noWait": 0.6
+  }
+ },
+ {
+  "id": "ramen_m",
+  "name": "라멘집 M",
+  "category": "일식",
+  "emoji": "🍜",
+  "distanceKm": 0.5,
+  "walkMinutes": 6,
+  "priceExample": "돈코츠 라멘 10,000원",
+  "hours": "11:30-21:00",
+  "menus": [
+   {
+    "name": "돈코츠 라멘",
+    "price": 10000
+   },
+   {
+    "name": "차슈 덮밥",
+    "price": 9000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.3,
+   "sweet": 0.2,
+   "salty": 0.8,
+   "novel": 0.5,
+   "light": 0.1,
+   "quiet": 0.5,
+   "aesthetic": 0.6,
+   "solo": 0.95,
+   "work": 0.1,
+   "price": 0.5,
+   "portion": 0.6,
+   "noWait": 0.2
+  }
+ },
+ {
+  "id": "sushi_n",
+  "name": "스시집 N",
+  "category": "일식",
+  "emoji": "🍣",
+  "distanceKm": 1.3,
+  "walkMinutes": 16,
+  "priceExample": "초밥 세트 18,000원",
+  "hours": "12:00-21:30",
+  "menus": [
+   {
+    "name": "모둠 초밥",
+    "price": 18000
+   },
+   {
+    "name": "연어 덮밥",
+    "price": 14000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.1,
+   "sweet": 0.2,
+   "salty": 0.4,
+   "novel": 0.5,
+   "light": 0.8,
+   "quiet": 0.8,
+   "aesthetic": 0.8,
+   "solo": 0.6,
+   "work": 0.1,
+   "price": 0.8,
+   "portion": 0.4,
+   "noWait": 0.4
+  }
+ },
+ {
+  "id": "pasta_o",
+  "name": "파스타집 O",
+  "category": "양식",
+  "emoji": "🍝",
+  "distanceKm": 0.8,
+  "walkMinutes": 10,
+  "priceExample": "크림 파스타 14,000원",
+  "hours": "11:30-22:00",
+  "menus": [
+   {
+    "name": "크림 파스타",
+    "price": 14000
+   },
+   {
+    "name": "마르게리타 피자",
+    "price": 16000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.2,
+   "sweet": 0.4,
+   "salty": 0.5,
+   "novel": 0.4,
+   "light": 0.3,
+   "quiet": 0.5,
+   "aesthetic": 0.9,
+   "solo": 0.3,
+   "work": 0.2,
+   "price": 0.7,
+   "portion": 0.5,
+   "noWait": 0.5
+  }
+ },
+ {
+  "id": "salad_p",
+  "name": "샐러드 가게 P",
+  "category": "양식",
+  "emoji": "🥗",
+  "distanceKm": 0.3,
+  "walkMinutes": 4,
+  "priceExample": "샐러드 볼 9,500원",
+  "hours": "10:00-20:00",
+  "menus": [
+   {
+    "name": "연어 샐러드 볼",
+    "price": 9500
+   },
+   {
+    "name": "그릭 요거트",
+    "price": 5000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.1,
+   "sweet": 0.3,
+   "salty": 0.2,
+   "novel": 0.5,
+   "light": 1.0,
+   "quiet": 0.6,
+   "aesthetic": 0.6,
+   "solo": 0.9,
+   "work": 0.4,
+   "price": 0.5,
+   "portion": 0.4,
+   "noWait": 0.9
+  }
+ },
+ {
+  "id": "pho_q",
+  "name": "쌀국수집 Q",
+  "category": "아시안",
+  "emoji": "🍜🌿",
+  "distanceKm": 0.7,
+  "walkMinutes": 9,
+  "priceExample": "쌀국수 10,000원",
+  "hours": "11:00-21:30",
+  "menus": [
+   {
+    "name": "양지 쌀국수",
+    "price": 10000
+   },
+   {
+    "name": "짜조",
+    "price": 6000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.4,
+   "sweet": 0.3,
+   "salty": 0.5,
+   "novel": 0.7,
+   "light": 0.7,
+   "quiet": 0.5,
+   "aesthetic": 0.5,
+   "solo": 0.8,
+   "work": 0.1,
+   "price": 0.4,
+   "portion": 0.7,
+   "noWait": 0.7
+  }
+ },
+ {
+  "id": "curry_r",
+  "name": "인도 커리 R",
+  "category": "아시안",
+  "emoji": "🍛",
+  "distanceKm": 1.1,
+  "walkMinutes": 14,
+  "priceExample": "버터 치킨 커리 13,000원",
+  "hours": "11:30-21:30",
+  "menus": [
+   {
+    "name": "버터 치킨 커리",
+    "price": 13000
+   },
+   {
+    "name": "갈릭 난",
+    "price": 3000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.7,
+   "sweet": 0.3,
+   "salty": 0.5,
+   "novel": 0.9,
+   "light": 0.2,
+   "quiet": 0.5,
+   "aesthetic": 0.6,
+   "solo": 0.5,
+   "work": 0.1,
+   "price": 0.6,
+   "portion": 0.8,
+   "noWait": 0.6
+  }
+ },
+ {
+  "id": "bunsik_s",
+  "name": "분식집 S",
+  "category": "분식",
+  "emoji": "🍢",
+  "distanceKm": 0.1,
+  "walkMinutes": 1,
+  "priceExample": "떡볶이 5,000원",
+  "hours": "10:00-22:00",
+  "menus": [
+   {
+    "name": "떡볶이",
+    "price": 5000
+   },
+   {
+    "name": "순대",
+    "price": 5000
+   }
+  ],
+  "attributes": {
+   "spicy": 0.7,
+   "sweet": 0.6,
+   "salty": 0.7,
+   "novel": 0.1,
+   "light": 0.1,
+   "quiet": 0.2,
+   "aesthetic": 0.2,
+   "solo": 0.8,
+   "work": 0.1,
+   "price": 0.1,
+   "portion": 0.7,
+   "noWait": 0.7
+  }
+ },
+ {
+  "id": "gimbap_t",
+  "name": "김밥집 T",
+  "category": "분식",
+  "emoji": "🍙",
+  "distanceKm": 0.3,
+  "walkMinutes": 4,
+  "priceExample": "참치 김밥 4,500원",
+  "hours": "07:00-21:00",
+  "menus": [
+   {
+    "name": "참치 김밥",
+    "price": 4500
+   },
+   {
+    "name": "라면",
+    "price": 4500
+   }
+  ],
+  "attributes": {
+   "spicy": 0.2,
+   "sweet": 0.2,
+   "salty": 0.5,
+   "novel": 0.1,
+   "light": 0.5,
+   "quiet": 0.4,
+   "aesthetic": 0.1,
+   "solo": 0.95,
+   "work": 0.2,
+   "price": 0.1,
+   "portion": 0.6,
+   "noWait": 0.95
+  }
+ }
+]
