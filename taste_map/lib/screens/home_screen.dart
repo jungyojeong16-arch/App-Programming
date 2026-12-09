@@ -195,12 +195,13 @@ class _PlaceCard extends StatelessWidget {
                                       fontWeight: FontWeight.w900,
                                       color: AppColors.ink)),
                             ),
-                            if (item.isDiscovery) ...[
-                              const SizedBox(width: 6),
-                              const DiscoveryLabel(),
-                            ],
                           ],
                         ),
+                        if (item.isDiscovery)
+                          const Padding(
+                            padding: EdgeInsets.only(top: 4),
+                            child: DiscoveryLabel(),
+                          ),
                         const SizedBox(height: 4),
                         Text(
                           tags.isEmpty

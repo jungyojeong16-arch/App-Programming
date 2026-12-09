@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/local_storage.dart';
 import '../models/feedback_entry.dart';
 import '../models/place.dart';
 import '../models/situation.dart';
@@ -10,13 +11,36 @@ import '../services/taste_learning.dart';
 /// 앱 상태: 사용자 취향, 선택한 상황, 피드백 기록, 저장한 가게.
 class RecommendStore extends ChangeNotifier {
   RecommendStore({
-    required this.userName,
+    required this._userName,
     required Map<String, double> taste,
     required this._places,
     List<String> favoriteCategories = const [],
+    this.onSave,
   }) : _profile = TasteProfile(taste: Map.of(taste), favoriteCategories: favoriteCategories);
 
-  final String userName;
+  /// 저장된 상태에서 다시 시작한다.
+  factory RecommendStore.restore(
+    SavedState state, {
+    required List<Place> places,
+    void Function(SavedState state)? onSave,
+  }) {
+    final known = {for (final p in places) p.id};
+    final store = RecommendStore(
+      userName: state.userName,
+      taste: state.profile.taste,
+      places: places,
+      onSave: onSave,
+    );
+    store._profile = state.profile;
+    store._feedbackLog.addAll(state.feedbackLog.where((f) => known.contains(f.placeId)));
+    store._savedIds.addAll(state.savedPlaceIds.where(known.contains));
+    return store;
+  }
+
+  /// 상태가 바뀔 때마다 호출된다 (기기 저장용). 테스트에서는 비워 둔다.
+  final void Function(SavedState state)? onSave;
+
+  String _userName;
   final List<Place> _places;
   TasteProfile _profile;
   Situation _situation = Situation.basic;
@@ -26,6 +50,7 @@ class RecommendStore extends ChangeNotifier {
   /// 마지막 피드백을 되돌리기 위한 직전 상태.
   TasteProfile? _profileBeforeLastFeedback;
 
+  String get userName => _userName;
   List<Place> get places => List.unmodifiable(_places);
   Situation get situation => _situation;
   Map<String, double> get taste => Map.unmodifiable(_profile.taste);
@@ -86,7 +111,7 @@ class RecommendStore extends ChangeNotifier {
   void selectSituation(Situation situation) {
     if (_situation == situation) return;
     _situation = situation;
-    notifyListeners();
+    _changed();
   }
 
   /// 원탭 피드백을 취향에 반영한다. 마지막 한 번은 되돌릴 수 있다.
@@ -105,7 +130,7 @@ class RecommendStore extends ChangeNotifier {
       timestamp: DateTime.now(),
       reasons: reaction == Reaction.meh ? reasons : const [],
     ));
-    notifyListeners();
+    _changed();
   }
 
   /// 마지막 피드백을 취소한다.
@@ -115,11 +140,43 @@ class RecommendStore extends ChangeNotifier {
     _profile = before;
     _profileBeforeLastFeedback = null;
     if (_feedbackLog.isNotEmpty) _feedbackLog.removeLast();
-    notifyListeners();
+    _changed();
   }
 
   void toggleSave(String placeId) {
     if (!_savedIds.remove(placeId)) _savedIds.add(placeId);
+    _changed();
+  }
+
+  /// 온보딩 결과로 새로 시작한다. 이전 피드백·저장 목록은 지운다.
+  void completeOnboarding({
+    required String userName,
+    required Map<String, double> taste,
+    List<String> favoriteCategories = const [],
+    bool skipped = false,
+  }) {
+    _userName = userName.trim().isEmpty ? '사용자' : userName.trim();
+    _profile = TasteProfile(
+      taste: Map.of(taste),
+      favoriteCategories: favoriteCategories,
+      onboardingSkipped: skipped,
+    );
+    _feedbackLog.clear();
+    _savedIds.clear();
+    _profileBeforeLastFeedback = null;
+    _situation = Situation.basic;
+    _changed();
+  }
+
+  SavedState toSavedState() => SavedState(
+        userName: _userName,
+        profile: _profile,
+        feedbackLog: List.of(_feedbackLog),
+        savedPlaceIds: _savedIds.toList(),
+      );
+
+  void _changed() {
     notifyListeners();
+    onSave?.call(toSavedState());
   }
 }

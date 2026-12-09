@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/place.dart';
+import '../models/worldcup_candidate.dart';
 import '../services/taste_type.dart';
 import '../state/recommend_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import 'onboarding_flow.dart';
 
 /// 내 취향 탭: 취향 유형, 취향 정확도, 특성별 취향, 최근 반응, 추천 기준 안내.
 class MyTasteScreen extends StatelessWidget {
@@ -151,8 +153,40 @@ class MyTasteScreen extends StatelessWidget {
               style: TextStyle(fontSize: 12, color: AppColors.sub, height: 1.5),
             ),
           ),
+          if (context.read<List<WorldcupCandidate>>().length == 16) ...[
+            const SizedBox(height: 12),
+            OutlinedButton(
+              key: const Key('reset-taste'),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 13),
+                foregroundColor: AppColors.ink,
+                side: const BorderSide(color: AppColors.line),
+              ),
+              onPressed: () => _confirmReset(context),
+              child: const Text('취향 다시 설정하기', style: TextStyle(fontWeight: FontWeight.w900)),
+            ),
+          ],
         ],
       ),
+    );
+  }
+
+  Future<void> _confirmReset(BuildContext context) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('취향을 다시 설정할까요?'),
+        content: const Text('지금까지의 반응과 저장한 가게가 지워지고, 취향 월드컵부터 다시 시작해요.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('취소')),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('다시 설정')),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => const OnboardingFlow()),
+      (_) => false,
     );
   }
 }

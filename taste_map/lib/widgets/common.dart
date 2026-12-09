@@ -121,10 +121,11 @@ class DiscoveryLabel extends StatelessWidget {
 
 /// 취향 정확도 막대.
 class AccuracyBar extends StatelessWidget {
-  const AccuracyBar(this.percent, {super.key, this.height = 9});
+  const AccuracyBar(this.percent, {super.key, this.height = 9, this.background = Colors.white});
 
   final int percent;
   final double height;
+  final Color background;
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +134,7 @@ class AccuracyBar extends StatelessWidget {
       child: LinearProgressIndicator(
         value: percent / 100,
         minHeight: height,
-        backgroundColor: Colors.white,
+        backgroundColor: background,
         valueColor: const AlwaysStoppedAnimation(AppColors.brand),
       ),
     );
