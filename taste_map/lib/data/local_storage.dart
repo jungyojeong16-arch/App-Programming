@@ -9,6 +9,7 @@ import '../models/taste_profile.dart';
 class SavedState {
   const SavedState({
     required this.userName,
+    required this.baseProfile,
     required this.profile,
     this.feedbackLog = const [],
     this.savedPlaceIds = const [],
@@ -16,6 +17,8 @@ class SavedState {
 
   factory SavedState.fromJson(Map<String, dynamic> json) => SavedState(
         userName: json['userName'] as String,
+        // 예전 형식(기준점 없음)은 읽지 않고 온보딩부터 다시 시작한다.
+        baseProfile: TasteProfile.fromJson(json['baseProfile'] as Map<String, dynamic>),
         profile: TasteProfile.fromJson(json['profile'] as Map<String, dynamic>),
         feedbackLog: [
           for (final f in (json['feedbackLog'] as List<dynamic>? ?? const []))
@@ -27,12 +30,18 @@ class SavedState {
       );
 
   final String userName;
+
+  /// 온보딩 직후 취향 (피드백 반영 전 기준점).
+  final TasteProfile baseProfile;
+
+  /// 지금 취향 (기준점 + 가게별 반응). 저장은 하지만 복원할 때는 다시 계산한다.
   final TasteProfile profile;
   final List<FeedbackEntry> feedbackLog;
   final List<String> savedPlaceIds;
 
   Map<String, dynamic> toJson() => {
         'userName': userName,
+        'baseProfile': baseProfile.toJson(),
         'profile': profile.toJson(),
         'feedbackLog': [for (final f in feedbackLog) f.toJson()],
         'savedPlaceIds': savedPlaceIds,

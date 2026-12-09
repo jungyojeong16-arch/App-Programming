@@ -42,14 +42,23 @@ class FeedbackBar extends StatelessWidget {
       if (picked == null) return; // 시트를 닫으면 반영하지 않는다.
       reasons = picked;
     }
-    store.sendFeedback(place, reaction, reasons: reasons);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text('취향에 반영했어요 · 취향 정확도 ${store.accuracy}%'),
-        duration: const Duration(seconds: 3),
-        action: SnackBarAction(label: '되돌리기', onPressed: store.undoLastFeedback),
+    final result = store.sendFeedback(place, reaction, reasons: reasons);
+    messenger.hideCurrentSnackBar();
+    if (result == FeedbackResult.unchanged) {
+      // 같은 반응은 한 번만 반영한다.
+      messenger.showSnackBar(SnackBar(
+        content: Text('이미 ${reaction.emoji} ${_withRo(reaction.label)} 반영했어요. 다른 반응을 누르면 바꿀 수 있어요'),
+        duration: const Duration(seconds: 2),
       ));
+      return;
+    }
+    messenger.showSnackBar(SnackBar(
+      content: Text(result == FeedbackResult.changed
+          ? '반응을 ${reaction.emoji} ${_withRo(reaction.label)} 바꿨어요 · 취향 정확도 ${store.accuracy}%'
+          : '취향에 반영했어요 · 취향 정확도 ${store.accuracy}%'),
+      duration: const Duration(seconds: 3),
+      action: SnackBarAction(label: '되돌리기', onPressed: store.undoLastFeedback),
+    ));
   }
 }
 
@@ -171,4 +180,13 @@ class _ReasonSheetState extends State<_ReasonSheet> {
       ),
     );
   }
+}
+
+/// "최고로", "괜찮음으로"처럼 받침에 맞춰 (으)로를 붙인다.
+String _withRo(String word) {
+  final last = word.codeUnitAt(word.length - 1);
+  if (last < 0xAC00 || last > 0xD7A3) return '$word(으)로';
+  final jong = (last - 0xAC00) % 28;
+  // 받침이 없거나 ㄹ(8)이면 "로", 그 밖의 받침이면 "으로"
+  return (jong == 0 || jong == 8) ? '$word로' : '$word으로';
 }
