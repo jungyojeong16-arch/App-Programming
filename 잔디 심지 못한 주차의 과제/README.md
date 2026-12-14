@@ -31,4 +31,14 @@
 
 | 내용 | 커밋 |
 | --- | --- |
-| 4·5·7·9·12주차 과제 작성 | 이 폴더를 처음 올린 커밋 (아래 줄에 ID를 이어서 기록) |
+| 4주차 과제 | [`9436ef8`](https://github.com/jungyojeong16-arch/App-Programming/commit/9436ef8) |
+| 5주차 과제 | [`7d2d84a`](https://github.com/jungyojeong16-arch/App-Programming/commit/7d2d84a) |
+| 7주차 과제 | [`d8238ec`](https://github.com/jungyojeong16-arch/App-Programming/commit/d8238ec) |
+| 9주차 과제 | [`174fae9`](https://github.com/jungyojeong16-arch/App-Programming/commit/174fae9) |
+| 12주차 과제 | [`688bbde`](https://github.com/jungyojeong16-arch/App-Programming/commit/688bbde) |
+| 안내 문서, 프로젝트 맥락 기록 | [`87e9bf3`](https://github.com/jungyojeong16-arch/App-Programming/commit/87e9bf3) |
+
+저장소: https://github.com/jungyojeong16-arch/App-Programming
+
+- 커밋은 작업 브랜치 `claude/sweet-fermi-saw2du`에서 만들었습니다.
+- 기본 브랜치에는 PR로 합칩니다.
