@@ -1,0 +1,16 @@
+$ flutter --version
+Flutter 3.50.2 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 7ba05ddf9b (10 days ago) • 2026-12-04 15:16:04 -0800
+Engine • hash 30b324ad2b91dcbebcffcb12b29235730e06170e (revision 243fd89367) (11 days ago) • 2026-12-02 22:13:26.000Z
+Tools • Dart 3.14.2 • DevTools 2.61.0
+
+$ flutter analyze
+Analyzing week04_widget_lab...                                  
+No issues found! (ran in 5.6s)
+
+$ flutter test
+00:00 +0: loading test/widget_test.dart
+00:00 +0: AC1: 첫 화면에 제목, 안내 문구, 가게 3곳이 보인다
+00:00 +1: AC2: 좋아요를 누르면 요약 문구와 버튼이 바뀐다
+00:00 +2: AC3: 같은 버튼을 다시 누르면 처음 화면으로 돌아간다
+00:00 +3: All tests passed!
